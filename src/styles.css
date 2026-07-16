@@ -1,0 +1,565 @@
+:root {
+  --navy: #0b1f3a;
+  --ink-blue: #13294b;
+  --mint: #2fbf9f;
+  --mint-dark: #21a186;
+  --bg: #f7f8fa;
+  --card-bg: #ffffff;
+  --text-slate: #4a5568;
+  --text-dark: #0f1c2e;
+  --border: #e4e8ef;
+  --red: #d64545;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    160deg,
+    var(--navy) 0%,
+    var(--ink-blue) 55%,
+    #0e2540 100%
+  );
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: 0 24px 60px rgba(11, 31, 58, 0.35);
+}
+
+.auth-brand,
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.auth-subtitle {
+  color: var(--text-slate);
+  margin: 8px 0 24px;
+  font-size: 14.5px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-slate);
+}
+
+.field input {
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 15px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--mint);
+}
+
+.mono-input {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background: var(--ink-blue);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-slate);
+  border: 1.5px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-error {
+  color: var(--red);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--text-slate);
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--mint-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #fff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar .brand-name {
+  color: #fff;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.nav-item {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: var(--mint);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sidebar-logout:hover {
+  border-color: #fff;
+}
+
+.sidebar-note {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 16px;
+  line-height: 1.4;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 48px;
+  max-width: 800px;
+}
+
+.main-header h1 {
+  font-size: 26px;
+  color: var(--text-dark);
+}
+
+.main-subheader {
+  color: var(--text-slate);
+  margin-top: 6px;
+  font-size: 14.5px;
+}
+
+.balance-card {
+  margin-top: 28px;
+  background: linear-gradient(135deg, var(--navy), var(--ink-blue));
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 30px;
+}
+
+.balance-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.balance-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.account-type {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.balance-amount {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.balance-iban {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.iban-label {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.iban-value {
+  letter-spacing: 0.04em;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.quick-action-btn {
+  background: var(--mint);
+  color: var(--navy);
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.quick-action-btn.secondary {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-slate);
+}
+
+.recent-transactions {
+  margin-top: 36px;
+}
+
+.recent-transactions h2 {
+  font-size: 17px;
+}
+
+.transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.transaction-name {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.transaction-meta {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-slate);
+  font-family: var(--font-mono);
+}
+
+.transaction-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.transaction-amount.negative {
+  color: var(--red);
+}
+
+.transaction-amount.positive {
+  color: var(--mint-dark);
+}
+
+.empty-state {
+  color: var(--text-slate);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.transactions-table-wrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.transactions-table th {
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--text-slate);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.transactions-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.negative {
+  color: var(--red);
+}
+.positive {
+  color: var(--mint-dark);
+}
+
+.transfer-card {
+  margin-top: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 30px;
+  max-width: 480px;
+}
+
+.review-panel h2,
+.success-panel h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.review-list {
+  margin: 0;
+}
+
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-row dt {
+  color: var(--text-slate);
+  font-size: 13.5px;
+}
+
+.review-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.review-actions .btn-primary,
+.review-actions .btn-secondary {
+  flex: 1;
+}
+
+.success-panel {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 auto 16px;
+}
+
+.reference-code {
+  font-family: var(--font-mono);
+  color: var(--text-slate);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-slate);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px 20px;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    margin-top: 0;
+    margin-left: 20px;
+  }
+  .sidebar-logout,
+  .sidebar-note {
+    display: none;
+  }
+  .main-content {
+    padding: 24px;
+  }
+}
